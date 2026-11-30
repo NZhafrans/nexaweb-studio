@@ -1,4 +1,6 @@
-
+/* =========================================
+   RESET & DASAR
+   ========================================= */
 * {
     margin: 0;
     padding: 0;
@@ -16,48 +18,94 @@ body {
     line-height: 1.6;
 }
 
+/* =========================================
+   NAVBAR
+   ========================================= */
 .navbar {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    padding: 22px 8%;
-    background: #101b32;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: 100%;
+    min-height: 75px;
+    padding: 12px 8%;
+
+    background-color: #101827;
+    position: relative;
+    z-index: 100;
 }
 
-.logo {
-    color: white;
-    font-size: 30px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.logo span,
-.hero h1 span {
-    color: #55a7ff;
-}
-
-nav {
+/* Logo + nama web */
+.navbar .logo {
     display: flex;
-    gap: 28px;
-}
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
 
-nav a {
-    color: #e2e8f0;
+    color: #ffffff;              /* mencegah warna link bawaan (biru/ungu) */
     text-decoration: none;
-    font-size: 14px;
+    white-space: nowrap;
 }
 
-nav a:hover {
-    color: #55a7ff;
+.navbar .logo img {
+    display: block;
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
 }
 
+/* Nama web: selalu putih */
+.logo-text,
+.logo-text span,
+.navbar .logo:visited,
+.navbar .logo:hover {
+    color: #ffffff;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+.logo-text small {
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+
+/* Menu navigasi */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 15px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #2689ed;
+}
+
+/* =========================================
+   HERO
+   ========================================= */
 .hero {
     min-height: 560px;
     display: flex;
     align-items: center;
     padding: 80px 8%;
     background: #101b32;
-    color: white;
+    color: #ffffff;
 }
 
 .hero-content {
@@ -90,6 +138,9 @@ nav a:hover {
     gap: 14px;
 }
 
+/* =========================================
+   TOMBOL
+   ========================================= */
 .btn {
     display: inline-block;
     padding: 13px 22px;
@@ -101,14 +152,17 @@ nav a:hover {
 
 .primary {
     background: #2689ed;
-    color: white;
+    color: #ffffff;
 }
 
 .secondary {
     border: 1px solid #64748b;
-    color: white;
+    color: #ffffff;
 }
 
+/* =========================================
+   SECTION UMUM
+   ========================================= */
 .section {
     padding: 85px 8%;
 }
@@ -128,6 +182,9 @@ nav a:hover {
     color: #64748b;
 }
 
+/* =========================================
+   LAYANAN
+   ========================================= */
 .service-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -136,7 +193,7 @@ nav a:hover {
 
 .service-card {
     padding: 30px;
-    background: white;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
 }
@@ -157,6 +214,9 @@ nav a:hover {
     font-size: 14px;
 }
 
+/* =========================================
+   TENTANG & KONTAK
+   ========================================= */
 .about {
     background: #eef4fb;
 }
@@ -169,6 +229,9 @@ nav a:hover {
     margin-top: 24px;
 }
 
+/* =========================================
+   FOOTER
+   ========================================= */
 footer {
     padding: 24px;
     background: #101b32;
@@ -177,28 +240,65 @@ footer {
     font-size: 13px;
 }
 
+/* =========================================
+   RESPONSIVE (HP & TABLET)
+   ========================================= */
 @media (max-width: 768px) {
+
+    /* Navbar: logo di atas, menu di bawah, semuanya terlihat */
     .navbar {
         flex-direction: column;
-        gap: 18px;
+        justify-content: center;
+        gap: 12px;
+        padding: 12px 5%;
+        min-height: 65px;
+        overflow: visible;
     }
 
-    nav {
+    .navbar .logo {
+        gap: 8px;
+    }
+
+    .navbar .logo img {
+        display: block;
+        width: 36px;
+        height: 36px;
+    }
+
+    .logo-text {
+        font-size: 18px;
+    }
+
+    .logo-text small {
+        font-size: 9px;
+    }
+
+    .nav-links {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 16px;
+        gap: 8px 16px;
     }
 
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    /* Hero */
     .hero {
         min-height: 480px;
+        padding: 60px 6%;
+    }
+
+    /* Section */
+    .section {
+        padding: 65px 6%;
+    }
+
+    .section-heading h2 {
+        font-size: 28px;
     }
 
     .service-grid {
         grid-template-columns: 1fr;
     }
-
-    .section {
-        padding: 65px 6%;
-    }
 }
- 
